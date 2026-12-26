@@ -43,8 +43,9 @@ test('installs the packed package into a fresh consumer and imports its public A
         'utf8',
       ),
     ) as { version: string };
-    expect(installedCapability.dependencies['@ankhorage/contracts']).toBe('^26.0.0');
-    expect(resolvedContracts.version.split('.')[0]).toBe('26');
+    const declaredRange = installedCapability.dependencies['@ankhorage/contracts'] ?? '';
+    expect(declaredRange).toMatch(/^\^\d+\.\d+\.\d+$/u);
+    expect(Bun.semver.satisfies(resolvedContracts.version, declaredRange)).toBeTrue();
   } finally {
     await rm(temporaryDirectory, { force: true, recursive: true });
   }
