@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4
+
+### Patch Changes
+
+- 01fd562: Require published Contracts 31.1.0 for the capability toolkit runtime dependency.
+
 ## 0.2.3
 
 ### Patch Changes
